@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        
+        <a href="home.html">Home</a>
+        <a href="Products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="login.html">Login</a>
+        <a href="contact.html">Contact </a>
+    </nav>
+    <div class="container">
+        <section id="products" class="section">
+            <div class="product-list">
+                <div class="product-card" data-product="product 1">  
+                 <img src="calafu.jpg" alt="calafu" width="200" height="250" />  
+                    <h2>cloves/calafu</h2>  
+                    <p>Price: 5000frw</p>  
+                    <button class="add-to-cart">Buy</button>  
+                </div>  
+                <div class="product-card" data-product="product 2">  
+                    <img src="cinnamon.jpg" alt="cinnamon" width="200" height="250"/>  
+                    <h2>umudarasine/cinnamon</h2>  
+                    <p>Price: 1500frw</p>  
+                    <button class="add-to-cart">Buy</button>  
+                </div>  
+                <div class="product-card" data-product="product 3">  
+                    <img src="Tumeric.jpg" alt="Tumeric" width="200" height="250"/>  
+                    <h2>Tumeric/ikinzari</h2>  
+                    <p>Price: 10000frw</p>  
+                    <button class="add-to-cart">Buy</button>  
+                </div>  
+                <div class="product-card" data-product="product 4">  
+                    <img src="Tangawizi.jpg" alt="Tangawizi" width="200" height="200">  
+                    <h2>Ginger/Tangawizi</h2>  
+                    <p>Price: 15000frw</p>  
+                    <button class="add-to-cart">Buy</button>  
+                </div>  
+                <div class="product-card" data-product="product 5">  
+                    <img src="Hibiscus.jpg" alt="Rosella"width="200" height="250"/>  
+                    <h2>Hibiscus/Rosella</h2>  
+                    <p>Price: 3000frw</p>  
+                    <button class="add-to-cart">Buy</button>  
+                </div>  
+                <div class="product-card" data-product="product 6">  
+                    <img src="Hiliki.jpg" alt="cardamon" width="200" height="250"/>  
+                    <h2>Cardamon/Hiliki</h2>  
+                    <p>Price: 12000frw</p>  
+                    <button class="add-to-cart">Buy</button>  
+                </div>  
+                <div class="product-card" data-product="product 7">  
+                    <img src="cashewnut.jpg.jpg" alt="kolosho" width="200" height="250"/>  
+                    <h2>cashewnut/kolosho</h2>  
+                    <p>Price: 4000frw</p>  
+                    <button class="add-to-cart">Buy</button>  
+                </div>  
+                <div class="product-card" data-product="product 8">  
+                    <img src="Black paper.jpg" alt="Black paper" width="200" height="250"/>  
+                    <h2>Black paper/pilipilimanga</h2>  
+                    <p>Price: 2000frw</p>  
+                    <button class="add-to-cart">Buy</button>  
+                </div>  
+            </div>  
+        </section>  
+          
+          
+        <section id="cart" class="section">  
+            <h2>Cart</h2>  
+            <div id="cart-items">  
+            </div>  
+            <div id="order-total">  
+                Total: 000frw  
+            </div>  
+            <button id="checkout-button" onclick="checkout()">Checkout</button> 
+            <div id="checkout-error" class="error-message" style="display: none;"></div> 
+
+          </section>
+        
+    </div>
+    <script>
+         let cart = [];  
+        const products = [  
+            { id: "product 1", name: "calafu", price: 5000 },  
+            { id: "product 2", name: "cinnamon", price: 1500 },  
+            { id: "product 3", name: "tumeric", price: 10000 },  
+            { id: "product 4", name: "Tangawizi", price: 15000 },  
+            { id: "product 5", name: "Hiliki", price: 3000 },  
+            { id: "product 6", name: "Black paper", price: 12000 },  
+            { id: "product 7", name: "Hibiscus", price: 4000 },  
+            { id: "product 8", name: "cashewnut", price: 2000 },  
+            
+        ];  
+
+        document.querySelectorAll('.add-to-cart').forEach(button => {  
+            button.addEventListener('click', addToCart);  
+        });  
+
+        function addToCart(event) {  
+            const productCard = event.target.closest('.product-card');  
+            const productId = productCard.getAttribute('data-product');  
+            const product = products.find(p => p.id === productId);  
+
+            if (product) {  
+                cart.push(product);  
+                updateCart();  
+            }  
+            else{  
+                console.error("Product not found", productId);
+            }
+        }  
+
+        function updateCart() {  
+            const cartItemsDiv = document.getElementById('cart-items');  
+            cartItemsDiv.innerHTML = '';  
+            let total = 0;  
+
+            cart.forEach(product => {  
+                const cartItem = document.createElement('p');  
+                cartItem.textContent = `${product.name} - ${product.price}frw`;  
+                cartItemsDiv.appendChild(cartItem);  
+                total += product.price;  
+            });  
+
+            document.getElementById('order-total').textContent = `Total: ${total}frw`;  
+        }  
+
+        function checkout() {  
+            if (cart.length > 0) {  
+                alert('Thank you for your purchase!');  
+                cart = [];  
+                updateCart();  
+            } else {  
+                alert('Your cart is empty!');  
+            }  
+        }  
+ 
+ function login(){
+   window.location.href="login.html";
+ }
+ function signUp(){
+   window.location.href="sign up.html";
+ }
+
+    </script>
+</body>
+</html>
